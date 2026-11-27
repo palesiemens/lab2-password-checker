@@ -20,9 +20,9 @@
 py main.py
 ```
 
-## Проверка тестов
+## Unit-тесты
 
-В работе используется стандартный `unittest`:
+В работе используется стандартный модуль `unittest`:
 
 ```powershell
 py -m unittest discover -s tests -v
@@ -36,7 +36,9 @@ py -m unittest discover -s tests -v
 - `tests/` — unit-тесты;
 - `data/sample_text.txt` — учебный пример для поиска;
 - `prototypes/password_flow.png` — схема алгоритма;
-- `docs/` — отчёт и вопросы к защите;
-- `GITHUB_GUIDE_RU.md` — инструкция по публикации проекта.
+- `docs/` — отчёт DOCX и PDF;
+- `GITHUB_GUIDE_RU.md` — инструкция по обновлению репозитория.
+
+Публичный репозиторий: https://github.com/palesiemens/lab2-password-checker
 
 **Примечание:** критерии надёжности заданы для учебной задачи и не заменяют профессиональную оценку стойкости пароля. Не проверяйте и не публикуйте реальные чужие пароли.

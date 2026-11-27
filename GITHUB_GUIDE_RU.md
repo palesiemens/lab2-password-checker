@@ -1,122 +1,70 @@
-# Публикация ЛР № 2 на GitHub (Windows)
+# Обновление ЛР № 2 на GitHub (Windows)
 
-Рекомендуемое имя репозитория: `lab2-password-checker`.
+Публичный репозиторий: https://github.com/palesiemens/lab2-password-checker
 
-## 1. Подготовка
+## 1. Проверьте локальный проект
 
-1. Установите Python 3.10 или новее с https://www.python.org/downloads/windows/.
-2. При установке Python отметьте `Add Python to PATH`.
-3. Установите Git с https://git-scm.com/install/windows/.
-4. Закройте и заново откройте PowerShell.
-5. Проверьте команды:
+Нужен Python 3.10 или новее и Git. Внешние пакеты не требуются. В папке проекта запустите:
 
 ```powershell
 py --version
 git --version
-```
-
-Внешние пакеты для программы не нужны. `re`, `urllib` и `unittest` входят в стандартную библиотеку Python.
-
-## 2. Проверьте проект до публикации
-
-Распакуйте архив и откройте PowerShell в папке `LR2_Password_Checker`, где находится `main.py`.
-
-```powershell
-py -m unittest discover -s tests -v
 py main.py
+py -m unittest discover -s tests -v
 ```
 
-Для поиска в демонстрационном файле используйте путь `data/sample_text.txt`.
+## 2. Обновление уже существующего репозитория
 
-## 3. Создайте репозиторий на GitHub
-
-1. Откройте https://github.com/ и войдите в аккаунт `palesiemens`.
-2. Нажмите `+` → `New repository`.
-3. В поле Repository name укажите `lab2-password-checker`.
-4. Выберите `Public`.
-5. Не отмечайте создание README, `.gitignore` или License: эти файлы уже есть в проекте.
-6. Нажмите `Create repository`.
-7. Скопируйте HTTPS-адрес нового репозитория. Он будет похож на `https://github.com/palesiemens/lab2-password-checker.git`.
-
-## 4. Загрузите файлы через Git
-
-Откройте PowerShell в распакованной папке проекта. Например:
+Если у вас уже есть локальная копия репозитория, откройте PowerShell в ней и выполните:
 
 ```powershell
-cd C:\Study\LR2_Password_Checker
+git pull
 ```
 
-Инициализируйте Git и настройте автора коммитов:
+Скопируйте в эту папку обновлённое содержимое проекта из архива, заменяя старые файлы. Не удаляйте папки `tests`, `data` и `prototypes`: они относятся к лабораторной работе. В папке `docs` должны остаться только DOCX и PDF отчёта.
+
+Проверьте, что файла `docs/defense_questions.md` больше нет. Затем выполните:
 
 ```powershell
-git init -b main
-git config user.name "Богданов Даниил Алексеевич"
-git config user.email "АДРЕС_ПОЧТЫ_ИЗ_GITHUB"
-```
-
-Добавьте файлы и создайте коммит:
-
-```powershell
-git add .
+git add -A
 git status
-git commit -m "Лабораторная работа № 2: проверка паролей"
-```
-
-Подключите созданный GitHub-репозиторий (вставьте свой точный URL):
-
-```powershell
-git remote add origin https://github.com/palesiemens/lab2-password-checker.git
-git remote -v
-git push -u origin main
-```
-
-Если GitHub попросит авторизацию, подтвердите вход через браузер. Не вводите пароль от GitHub в исходные файлы проекта.
-
-## 5. Как должен выглядеть репозиторий
-
-```text
-lab2-password-checker/
-├── data/
-│   └── sample_text.txt
-├── docs/
-│   ├── ЛР2_Отчет_Вариант_4.docx
-│   ├── ЛР2_Отчет_Вариант_4.pdf
-│   └── defense_questions.md
-├── prototypes/
-│   ├── password_flow.dot
-│   └── password_flow.png
-├── tests/
-│   ├── test_password_checker.py
-│   └── test_web_reader.py
-├── .gitignore
-├── GITHUB_GUIDE_RU.md
-├── README.md
-├── main.py
-├── password_checker.py
-└── web_reader.py
-```
-
-## 6. Проверьте публикацию
-
-1. Откройте страницу репозитория в браузере.
-2. Убедитесь, что он `Public`.
-3. Проверьте, что GitHub показывает README под списком файлов.
-4. Откройте папки `tests`, `docs`, `data` и `prototypes`.
-5. Откройте репозиторий в режиме инкогнито: файлы должны быть видны без входа.
-6. В PowerShell выполните `git status`. После публикации он должен сообщать, что рабочее дерево чистое.
-
-## 7. Добавьте ссылку в отчёт
-
-После создания репозитория откройте DOCX из папки `docs` и в подразделе 3.8 «Работа с системой контроля версий» замените строку-заполнитель на фактический адрес:
-
-`https://github.com/palesiemens/lab2-password-checker`
-
-Сохраните DOCX, экспортируйте PDF заново, замените оба файла в `docs`, затем выполните:
-
-```powershell
-git add docs
-git commit -m "Добавлена ссылка на GitHub в отчет"
+git commit -m "Обновлен отчет и удалены лишние материалы"
 git push
 ```
 
-Перед сдачей убедитесь, что DOCX и PDF на GitHub содержат одинаковую ссылку.
+Команда `git add -A` добавляет новые и изменённые файлы, а также фиксирует удаление `docs/defense_questions.md`.
+
+## 3. Если локальной копии ещё нет
+
+```powershell
+cd C:\Study
+git clone https://github.com/palesiemens/lab2-password-checker.git
+cd .\lab2-password-checker
+```
+
+После клонирования скопируйте сюда обновлённые файлы проекта из архива, подтвердите замену, затем выполните команды `git add -A`, `git commit` и `git push`, приведённые выше. Не копируйте поверх папку `.git`: она хранит связь с GitHub и историю репозитория.
+
+## 4. Удаление файла через сайт GitHub
+
+Если нужно удалить файл непосредственно через браузер:
+
+1. Откройте https://github.com/palesiemens/lab2-password-checker.
+2. Перейдите в папку `docs`.
+3. Откройте `defense_questions.md`.
+4. Нажмите кнопку с тремя точками или значок корзины и выберите `Delete file`.
+5. Внизу страницы укажите сообщение коммита, например `Удален файл с вопросами к защите`.
+6. Нажмите `Commit changes`.
+
+Если файл удалён этим способом, повторно удалять его локально необязательно. Но локальную копию затем синхронизируйте командой `git pull`.
+
+## 5. Проверьте результат
+
+Откройте репозиторий и проверьте:
+
+- в `docs/` находятся только `ЛР2_Отчет_Вариант_4.docx` и `ЛР2_Отчет_Вариант_4.pdf`;
+- папка `tests/` сохранена;
+- README содержит правильную ссылку на репозиторий;
+- в подразделе 3.8 обоих отчётов указана ссылка https://github.com/palesiemens/lab2-password-checker;
+- репозиторий имеет статус Public.
+
+Команда `git status` после отправки должна показывать чистое рабочее дерево.
